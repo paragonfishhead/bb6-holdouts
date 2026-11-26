@@ -1,0 +1,13 @@
+# Only the files listed here are published. Everything else in this folder is local
+# working material (downloaded lists, large generated dumps, early experiments).
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/.gitattributes
+!/notes/
+!/src/
+/notes/*
+!/notes/c3-analysis.md
+!/notes/c3-halting-path.txt
+!/notes/c3-spacetime.png
