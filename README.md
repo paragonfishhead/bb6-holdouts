@@ -34,8 +34,10 @@ digit and the same count. What it may add, as far as I can tell from the wiki:
 - explicit rules for what one bell does to any left tape (14 macro rules and a
   stack-like rule set), where the posts above take that step from simulation;
 - a proof, for regular bells, that `N` and `N + 3^k` behave the same for `k` bells;
-- the run of this start state (the orbit of 15), where the long run on the wiki is the
-  orbit of 9.
+- the run of this start state (the orbit of 15, no halt in 2,728,570 bells), where the
+  long run on the wiki is the orbit of 9;
+- an independent check of that run: both checkpoints @-d quotes for the orbit of 9 come
+  out the same here (details at the end of "The real run" in the write-up).
 
 Corrections are welcome; please open an issue.
 
@@ -92,6 +94,15 @@ write-up.
 | `src/c3_count.mjs`, `src/c3_path.mjs`, `src/c3_seed.mjs` | Halting words by length, the path along a word, the starting block for a word |
 | `src/c3_verify.mjs` | Every check quoted in the write-up, in one run |
 | `src/trace.mjs`, `src/wall.mjs`, `src/rare.mjs`, `src/units.mjs`, `src/show_debris.mjs` | Views used while exploring |
+
+Tools for looking at other holdouts:
+
+| File | What it is |
+|---|---|
+| `src/variants.mjs` | The same rule table started in each of its states, in tree normal form (the wiki files these on one page) |
+| `src/families.mjs` | Groups a list of machines into families that share a rule table |
+| `src/far.mjs` | Search for a small finite-automata-reduction (FAR) certificate of non-halting |
+| `src/far_check.mjs` | The same check for a given automaton of any size |
 
 ## Credit
 

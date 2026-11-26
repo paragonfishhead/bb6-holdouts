@@ -227,6 +227,23 @@ integers: 15, 43, 109, 289, 769, 2045, 5471, ... No halt in 1,000,000 bells. Res
 `n = 0/1/2` occur 333,559 / 332,202 / 334,239 times, the left tape never exceeds 31
 cells, and 417 distinct (left tape, n) cases occur.
 
+A longer run, `node src/c3_orbit.mjs run 15 2728570 2500`, finds no halt in 2,728,570
+bells (about 16 minutes).
+
+### Check of @-d's run for the start-state-D form
+
+@-d's post asks for its simulation to be verified. `node src/c3_orbit.mjs run 9 2728570
+2500 2379364,2728570` follows the orbit of 9 with exact integers and agrees with both
+checkpoints given there:
+
+- bell start 2,379,364: left tape `111010101101010` (the mirror of `010101101010111`),
+  `N` has 3,366,892 bits. From that left tape the shortest way to a halt is 87 more bells,
+  which matches "21 out of 108 steps".
+- bell start 2,728,570: left tape `1^24 0` (the mirror of `0 1^24`), `N` has 3,861,031
+  bits.
+
+No halt up to there.
+
 ## What is proved and what is not
 
 - Proved: the macro rules, the bell structure, the regular rules, Theorem 1, Theorem 2
