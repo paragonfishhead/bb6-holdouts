@@ -3,6 +3,32 @@
 Status in the holdout tracker on 2026-11-26: class "Bell-like", note "Could be solvable",
 no status, nobody named.
 
+## Prior work
+
+The result is not new. These notes were written without knowing the earlier work, so they
+are an independent re-derivation.
+
+- Racheline, 23 November 2024: found the machine in the form
+  `1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA` and described it as a probviously halting
+  cryptid: the 8/3 map, the left side as memory, halting residue sequences, a search over
+  sequences of 0s and 2s with shortest length 107. See
+  https://wiki.bbchallenge.org/wiki/1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA, which lists
+  the machine of these notes as the start-state-C form of the same transition table.
+- @-d (int-y1), August 2025, for the start-state-D form
+  `1RB0RE_1LC0RA_1LA1LD_1LC1LF_0LC0LB_1LE---`: a breadth-first search with shortest halting
+  path 108, the starting block `N0` of point 3 with modulus `3^108`, a Lean proof that it
+  halts, 1,057,916,215,296 halting paths of length 108, and a run of 2,728,570 bells.
+- chai, June 2026, in the Discord thread for this machine: 11 rules for left tapes of the
+  form `1^a (10)^b`, which the run leaves at bell 9,459 by the count here (rule 9 there).
+
+How the notations match: @-d's `A(n, r)` is the mirror image of `C(T, N)` below, with
+`n = N` and `r` the reverse of `T`; the moves B, A, E are `n = 0, 1, 2`. With that, the
+path of Theorem 2 is @-d's path letter for letter, `N0` is the same number, and the count
+of halting words of length 108 is the same. The start states of the wiki page reach the
+bell starts `C(empty, 0)` (A), `C(empty, 15)` (B and C), `C(empty, 9)` (D) and
+`C(empty, 5)` (E and F); `node src/c3_orbit.mjs starts` shows them in the state names
+used here.
+
 ## Claim
 
 1. The machine is a bell machine whose block size follows a Collatz-like map

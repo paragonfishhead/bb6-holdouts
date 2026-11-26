@@ -8,12 +8,36 @@ One machine so far.
 
 ## `1RB1RD_1LC0LE_1RA0LB_1RA1RF_0RA0RC_1RE---`
 
-**Claim: this machine is a probviously halting cryptid.** It can halt, and under the
-usual randomness heuristic it does, but only after about 10^38 rounds, so neither
-outcome can be shown by running it.
+This machine is a probviously halting cryptid: it can halt, and under the usual
+randomness heuristic it does, but only after about 10^38 rounds, so neither outcome can
+be shown by running it.
 
-**Status (2026-11-26): not yet checked by anyone else.** Corrections are welcome; please
-open an issue.
+**That was already known.** I found the earlier work only after writing this up, so what
+is here is an independent re-derivation, not a new result.
+
+- Racheline found and analysed the machine on 23 November 2024, in the form
+  `1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA`. The machine above is the same transition
+  table started in another state; the
+  [wiki page](https://wiki.bbchallenge.org/wiki/1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA)
+  lists it as the start-state-C form.
+- @-d (int-y1) analysed the start-state-D form in August 2025: the halting path of 108
+  bells, the starting block `N0` quoted below, a
+  [Lean proof](https://github.com/int-y1/proofs/blob/master/BusyLean/Individual/1RB0RE_1LC0RA_1LA1LD_1LC1LF_0LC0LB_1LE---.lean)
+  that it halts, the count of 1,057,916,215,296 halting paths of length 108, and a run of
+  2,728,570 bells.
+- chai gave 11 rules for left tapes of the form `1^a (10)^b` in the Discord thread for
+  this machine in June 2026.
+
+The derivation here reaches the same path letter for letter, the same `N0` digit for
+digit and the same count. What it may add, as far as I can tell from the wiki:
+
+- explicit rules for what one bell does to any left tape (14 macro rules and a
+  stack-like rule set), where the posts above take that step from simulation;
+- a proof, for regular bells, that `N` and `N + 3^k` behave the same for `k` bells;
+- the run of this start state (the orbit of 15), where the long run on the wiki is the
+  orbit of 9.
+
+Corrections are welcome; please open an issue.
 
 ![Space-time diagram of the first 300,000 steps](notes/c3-spacetime.png)
 
@@ -64,6 +88,7 @@ write-up.
 | `src/c3_abs.mjs` | The hand-derived rules for one bell (regular cases) |
 | `src/c3_explore.mjs`, `src/c3_abs_check.mjs` | Compare those rules with the simulator on every reachable left tape |
 | `src/c3_run.mjs` | The real run, bell by bell, with exact integers |
+| `src/c3_orbit.mjs` | The same for any start; also where each start state of the machine first reaches a bell start |
 | `src/c3_count.mjs`, `src/c3_path.mjs`, `src/c3_seed.mjs` | Halting words by length, the path along a word, the starting block for a word |
 | `src/c3_verify.mjs` | Every check quoted in the write-up, in one run |
 | `src/trace.mjs`, `src/wall.mjs`, `src/rare.mjs`, `src/units.mjs`, `src/show_debris.mjs` | Views used while exploring |
